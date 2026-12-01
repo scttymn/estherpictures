@@ -45,7 +45,7 @@ func newApp(t *testing.T, d *db.DB) *app.App {
 	if err != nil {
 		t.Fatal(err)
 	}
-	signer := sign.Signer{Key: []byte("test-key")}
+	signer := sign.Signer{Key: []byte("test-signing-key-at-least-32-bytes")}
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 	st := &storage.Storage{DB: d, Root: t.TempDir(), NoAVIF: true, Log: log}
 	t.Cleanup(st.Wait)
